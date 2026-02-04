@@ -77,6 +77,8 @@ async def root():
 
 if __name__ == "__main__":
     import uvicorn
+import utils.transport
+import utils.session
     uvicorn.run(
         "app.main:app",
         host="0.0.0.0",
