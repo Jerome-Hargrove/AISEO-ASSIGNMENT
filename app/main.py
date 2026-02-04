@@ -4,6 +4,11 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+import helpers.date_helper
+import helpers.file_helper
+import helpers.string_helper
+import helpers.validation_helper
+
 from app.config import settings
 from app.api.routes import router
 from app.services.job_manager import job_manager
@@ -77,6 +82,8 @@ async def root():
 
 if __name__ == "__main__":
     import uvicorn
+import utils.transport
+import utils.session
     uvicorn.run(
         "app.main:app",
         host="0.0.0.0",
